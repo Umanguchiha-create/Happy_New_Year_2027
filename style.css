@@ -1,0 +1,139 @@
+:root {
+  --bg-1: #0b0720;
+  --bg-2: #190d3d;
+  --accent-a: #ff5e7e;
+  --accent-b: #ffbe55;
+  --accent-c: #38e8ff;
+  --accent-d: #9b5de5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow: hidden;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #f8f7ff;
+  background:
+    radial-gradient(circle at var(--mx, 20%) var(--my, 20%), rgba(255, 94, 126, 0.36), transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(56, 232, 255, 0.28), transparent 42%),
+    radial-gradient(circle at 50% 92%, rgba(255, 190, 85, 0.32), transparent 48%),
+    linear-gradient(145deg, var(--bg-1), var(--bg-2));
+  transition: background 0.2s ease-out;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.card {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 430px;
+  padding: 34px 26px;
+  border-radius: 28px;
+  text-align: center;
+  background: rgba(15, 12, 34, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #120d26;
+  background: linear-gradient(90deg, var(--accent-b), var(--accent-a), var(--accent-c));
+}
+
+.eyebrow {
+  margin-top: 14px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  color: #ffdca8;
+}
+
+h1 {
+  margin-top: 8px;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  background: linear-gradient(120deg, #ffffff 10%, #ffe08a 48%, #ff85a1 82%, #7cf4ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.message {
+  margin: 18px auto 24px;
+  max-width: 34ch;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: rgba(248, 247, 255, 0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.message.swap {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  flex: 1 1 150px;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 14px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+
+#wishBtn {
+  color: #140f29;
+  background: linear-gradient(110deg, var(--accent-b), var(--accent-a));
+}
+
+.ghost {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.toast {
+  margin-top: 12px;
+  min-height: 20px;
+  font-size: 13px;
+  color: #8bf5b0;
+}
